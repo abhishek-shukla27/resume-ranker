@@ -30,7 +30,7 @@ export function Header() {
             >
               Dashboard
             </Link>
-            <span className="hidden text-slate-400 sm:inline">{user.email}</span>
+            <span className="hidden text-slate-400 sm:inline">{user.email ?? user.displayName ?? "Dev User"}</span>
             <button
               onClick={handleLogout}
               className="rounded-lg border border-white/15 px-4 py-2 text-slate-200 transition hover:border-brand hover:text-brand"

@@ -83,7 +83,7 @@ def verify_token(authorization: Optional[str]) -> Dict[str, Any]:
         raise HTTPException(status_code=401, detail="Invalid or expired token")
 
 
-def current_user(authorization: Optional[str]) -> Dict[str, Any]:
+def current_user(authorization: Optional[str] = Header(None)) -> Dict[str, Any]:
     if not REQUIRE_AUTH:
         return {"uid": "dev", "email": "dev@local"}
     return verify_token(authorization)

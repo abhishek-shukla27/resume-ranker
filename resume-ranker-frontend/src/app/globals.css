@@ -1,42 +1,142 @@
 @import "tailwindcss";
 
+/* ─── Design tokens ───────────────────────────────────────────── */
 @theme {
-  --color-brand: #00ffd1;
-  --color-brand-dark: #00bcd4;
-  --color-ink: #0b1120;
-  --color-ink-soft: #1e293b;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Colour */
+  --color-ink:           #151A5E;
+  --color-ink-deep:      #0E1245;
+  --color-ink-line:      #343B8F;
+  --color-paper:         #F7F8FC;
+  --color-mist:          #B9C0F5;
+  --color-marker:        #E8FF5A;
+  --color-redpen:        #FF7A85;
+  --color-redpen-deep:   #C4283A;
+
+  /* Typography */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans:    var(--font-figtree),   ui-sans-serif, system-ui, sans-serif;
 }
 
+/* ─── Type scale custom props ─────────────────────────────────── */
 :root {
+  --text-hero: clamp(2.75rem, 6.5vw, 5.75rem);
+  --text-h2:   clamp(2rem, 4vw, 3.5rem);
+  --text-h3:   1.375rem;
+  --text-body-lg: 1.125rem;
+  --text-body:    1rem;
+  --text-sm-ui:   0.875rem;
+
   color-scheme: dark;
 }
 
+/* ─── Global reset / base ─────────────────────────────────────── */
 html,
 body {
   min-height: 100%;
 }
 
 body {
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(0, 255, 209, 0.08), transparent 60%),
-    radial-gradient(1000px 500px at 110% 10%, rgba(56, 189, 248, 0.10), transparent 55%),
-    linear-gradient(135deg, #0b1120 0%, #111a2e 45%, #0b1120 100%);
-  color: #e5e7eb;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  line-height: 1.6;
 }
 
-@utility glass-card {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 1.25rem;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(15px);
+/* ─── Skip link ───────────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 1rem;
+  z-index: 9999;
+  padding: 0.5rem 1rem;
+  background: var(--color-marker);
+  color: var(--color-ink);
+  font-weight: 600;
+  border-radius: 999px;
+}
+.skip-link:focus {
+  left: 1rem;
 }
 
-@utility text-gradient {
-  background: linear-gradient(90deg, #00ffd1, #38bdf8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+/* ─── Focus ring ──────────────────────────────────────────────── */
+*:focus-visible {
+  outline: 3px solid var(--color-marker);
+  outline-offset: 3px;
+}
+
+.on-paper *:focus-visible,
+.on-marker *:focus-visible {
+  outline-color: var(--color-ink);
+}
+
+/* ─── Utility classes ─────────────────────────────────────────── */
+
+/* Display font */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.display-semibold {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+/* Type scale */
+.text-hero     { font-size: var(--text-hero); }
+.text-h2       { font-size: var(--text-h2); }
+.text-h3       { font-size: var(--text-h3); }
+.text-body-lg  { font-size: var(--text-body-lg); }
+.text-sm-ui    { font-size: var(--text-sm-ui); }
+.tabular-nums  { font-variant-numeric: tabular-nums; }
+
+/* Paper sheet shadow */
+.shadow-sheet {
+  box-shadow: 0 30px 60px -20px rgba(5, 7, 35, 0.55);
+}
+
+/* Content container — 1200px max, 24px gutters (16px on phone) */
+.content-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (max-width: 480px) {
+  .content-container {
+    padding-inline: 1rem;
+  }
+}
+
+/* Section padding — 128px desktop, 72px phone */
+.section-pad {
+  padding-block: 8rem;
+}
+
+@media (max-width: 768px) {
+  .section-pad {
+    padding-block: 4.5rem;
+  }
+}
+
+/* ─── Skeleton shimmer ────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-ink-line) 0%,
+    #2a3180 50%,
+    var(--color-ink-line) 100%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
 }

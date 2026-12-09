@@ -1,0 +1,70 @@
+name: Backend CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ranker
+          POSTGRES_PASSWORD: ranker
+          POSTGRES_DB: ranker
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Ruff lint check
+        run: ruff check .
+
+      - name: Ruff format check
+        run: ruff format --check .
+
+      - name: Check pending migrations
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.test
+          DATABASE_URL: postgres://ranker:ranker@localhost:5433/ranker
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Run pytest
+        env:
+          DATABASE_URL: postgres://ranker:ranker@localhost:5433/ranker
+        run: pytest
+
+      - name: Django production deploy check
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.prod
+          SECRET_KEY: ci-placeholder-secret-key-with-at-least-50-characters-0123456789
+          ALLOWED_HOSTS: example.com
+          DATABASE_URL: postgres://ranker:ranker@localhost:5433/ranker
+          REDIS_URL: redis://localhost:6380/0
+        run: python manage.py check --deploy --fail-level ERROR

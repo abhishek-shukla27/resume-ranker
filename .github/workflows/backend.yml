@@ -67,4 +67,5 @@ jobs:
           ALLOWED_HOSTS: example.com
           DATABASE_URL: postgres://ranker:ranker@localhost:5433/ranker
           REDIS_URL: redis://localhost:6380/0
+          FIREBASE_PROJECT_ID: demo-resume-ranker
         run: python manage.py check --deploy --fail-level ERROR

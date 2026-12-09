@@ -1,0 +1,38 @@
+[debug] [2026-12-09T06:11:00.155Z] ----------------------------------------------------------------------
+[debug] [2026-12-09T06:11:00.158Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Abhishek SHUKLA\AppData\Local\npm-cache\_npx\7750544ccf494d8b\node_modules\firebase-tools\lib\bin\firebase.js emulators:start --only auth --project demo-resume-ranker
+[debug] [2026-12-09T06:11:00.158Z] CLI Version:   15.38.1
+[debug] [2026-12-09T06:11:00.158Z] Platform:      win32
+[debug] [2026-12-09T06:11:00.159Z] Node Version:  v22.18.0
+[debug] [2026-12-09T06:11:00.159Z] Detected Agent: antigravity
+[debug] [2026-12-09T06:11:00.159Z] Time:          Wed Dec 09 2026 11:41:00 GMT+0530 (India Standard Time)
+[debug] [2026-12-09T06:11:00.159Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-09T06:11:00.173Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[info] i  emulators: Starting emulators: auth {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: auth"}}
+[info] i  emulators: Detected demo project ID "demo-resume-ranker", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail. {"metadata":{"emulator":{"name":"hub"},"message":"Detected demo project ID \"demo-resume-ranker\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail."}}
+[debug] [2026-12-09T06:11:07.225Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-09T06:11:07.226Z] [auth] Authentication Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-09T06:11:07.226Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"auth":[{"address":"127.0.0.1","family":"IPv4","port":9099}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[debug] [2026-12-09T06:11:07.238Z] Write emulator hub locator at C:\Users\ABHISH~1\AppData\Local\Temp\hub-demo-resume-ranker.json
+[warn] !  emulators: The Emulator UI is not starting because none of the running emulators have a UI component. {"metadata":{"emulator":{"name":"hub"},"message":"The Emulator UI is not starting because none of the running emulators have a UI component."}}
+[debug] [2026-12-09T06:11:08.306Z] Could not find VSCode notification endpoint: TypeError: fetch failed. If you are not running the Firebase SQL Connect VSCode extension, this is expected and not an issue.
+[info] 
+┌─────────────────────────────────────────────────────────────┐
+│ ✔  All emulators ready! It is now safe to connect your app. │
+└─────────────────────────────────────────────────────────────┘
+
+┌────────────────┬────────────────┐
+│ Emulator       │ Host:Port      │
+├────────────────┼────────────────┤
+│ Authentication │ 127.0.0.1:9099 │
+└────────────────┴────────────────┘
+  Emulator Hub host: 127.0.0.1 port: 4400
+  Other reserved ports: 4500
+
+Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
+ 
+[debug] [2026-12-09T06:11:08.934Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-12-09T06:11:08.935Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[info] i  To verify the email address ui.test@example.com, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=p0MYBJJPZsYKJJ7Z6a5L2Vi8Q1q_X7zpIuCzo54Euwlt4kpUd5cW1h&apiKey=fake-api-key {"metadata":{"emulator":{"name":"auth"},"message":"To verify the email address ui.test@example.com, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=p0MYBJJPZsYKJJ7Z6a5L2Vi8Q1q_X7zpIuCzo54Euwlt4kpUd5cW1h&apiKey=fake-api-key"}}
+[info] i  To verify the phone number +919876500001, use the code 518221. {"metadata":{"emulator":{"name":"auth"},"message":"To verify the phone number +919876500001, use the code 518221."}}
+[info] i  To verify the email address emu.pw@example.com, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=M0zr7WEFR4cLZ2mkeEM3dOPsZu5GRG1E6ERP600nlmvTQlBy9CoW39&apiKey=fake-api-key {"metadata":{"emulator":{"name":"auth"},"message":"To verify the email address emu.pw@example.com, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyEmail&lang=en&oobCode=M0zr7WEFR4cLZ2mkeEM3dOPsZu5GRG1E6ERP600nlmvTQlBy9CoW39&apiKey=fake-api-key"}}

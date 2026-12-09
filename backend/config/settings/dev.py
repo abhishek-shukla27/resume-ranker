@@ -21,6 +21,15 @@ CORS_ALLOWED_ORIGINS = env.list(
     default=["http://localhost:3000"],
 )
 
+FIREBASE_PROJECT_ID = env("FIREBASE_PROJECT_ID", default="demo-resume-ranker")
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "dev-cache",
+    }
+}
+
 SPECTACULAR_SETTINGS = {
     **SPECTACULAR_SETTINGS,
     "SERVE_PERMISSIONS": ["rest_framework.permissions.AllowAny"],

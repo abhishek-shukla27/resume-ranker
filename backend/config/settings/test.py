@@ -33,3 +33,12 @@ STORAGES = {
 }
 
 MIDDLEWARE = [m for m in MIDDLEWARE if m != "whitenoise.middleware.WhiteNoiseMiddleware"]
+
+FIREBASE_PROJECT_ID = env("FIREBASE_PROJECT_ID", default="demo-resume-ranker")
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "test-cache",
+    }
+}

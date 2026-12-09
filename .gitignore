@@ -14,3 +14,5 @@ resume-ranker-auth-firebase-adminsdk-fbsvc-16ac3f1d73.json:1
 
 __pycache__/
 *.pyc
+*adminsdk*.json
+*service-account*.json
